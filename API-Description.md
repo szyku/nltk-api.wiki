@@ -1,6 +1,6 @@
 ## Remarks
 
-The very first request to the API will take around 3 seconds depending on the machine where the application is hosted. This is because NLTK needs to load WordNet resources. Other request should take significantly less time.
+The very first request to the API will take around 3 seconds depending on the machine where the application is hosted. This is because NLTK needs to load [WordNet](https://wordnet.princeton.edu/) resources. Other request should take significantly less time.
 
 You can also pass phrases instead of words. To do that, you need to replace spaces with underscores. For instance, look up => look_up. 
 
@@ -9,7 +9,7 @@ If the word has apostrophes, use the simple ASCII version (no graves, accent etc
 In responses, **time** is expressed in seconds. If the response is rapid, this value may be expressed in [engineering notation](https://en.wikipedia.org/wiki/Engineering_notation).
 
 ## Definition (Dictionary)
-Finds words and their definitions in the WordNet database which **match exactly** the searched phrase.
+Finds words and their definitions in the [WordNet database](https://wordnet.princeton.edu/) which **match exactly** the searched phrase.
 
     GET /definition/{string:word}[/{string:part_of_speech}]
 
@@ -43,7 +43,7 @@ GET /definition/cat-o'-nine-tails
 ```
 
 ## Similar
-Finds words and their definitions in the WordNet database which **match the meaning or are related** to the searched phrase.
+Finds words and their definitions in the [WordNet database](https://wordnet.princeton.edu/) which **match the meaning or are related** to the searched phrase.
 ```
 GET /similar/{string:word}[/{string:part_of_speech}]
 ```
@@ -112,6 +112,13 @@ GET /similar/savage
 ```
 
 ## Lemma (Lemmatization)
+
+What is lemmatization and lemmas [describes Wiki](https://en.wikipedia.org/wiki/Lemmatisation) as:
+
+> Lemmatisation (or lemmatization) in linguistics, is the process of grouping together the different inflected forms of a word so they can be analysed as a single item.
+
+To put it more simply (and probably not accurately), it tries to transform word to their most basic form. As an example: _jogging_ (verb) => jog; however, _jogging_ (noun) => _jogging_
+
 ```
 POST /lemma
 ```
