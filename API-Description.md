@@ -1,5 +1,7 @@
 ## Remarks
 
+The very first request to the API will take around 3 seconds depending on the machine where the application is hosted. This is because NLTK needs to load WordNet resources. Other request should take significantly less time.
+
 You can also pass phrases instead of words. To do that, you need to replace spaces with underscores. For instance, look up => look_up. 
 
 If the word has apostrophes, use the simple ASCII version (no graves, accent etc.)
@@ -11,7 +13,7 @@ Finds words and their definitions in the WordNet database which **match exactly*
 
     GET /definition/{string:word}[/{string:part_of_speech}]
 
-If the *part_of_speech* is omitted, the endpoint returns all phrase types.
+If the *part_of_speech* is provided, the endpoint will filter the results returning only phrases that match to that part of speech.
 
 *part_of_speech* can be one of the following: 
 * noun, 
@@ -21,7 +23,7 @@ If the *part_of_speech* is omitted, the endpoint returns all phrase types.
 
 ### Definition - Example Request
 
-```bash
+```
 GET /definition/cat-o'-nine-tails
 ```
 ### Definition - Example Result
@@ -42,10 +44,10 @@ GET /definition/cat-o'-nine-tails
 
 ## Similar
 Finds words and their definitions in the WordNet database which **match the meaning or are related** to the searched phrase.
-```bash
+```
 GET /similar/{string:word}[/{string:part_of_speech}]
 ```
-If the *part_of_speech* is omitted, the endpoint returns all phrase types.
+If the *part_of_speech* is provided, the endpoint will filter the results returning only phrases that match to that part of speech.
 
 *part_of_speech* can be one of the following: 
 * noun, 
@@ -55,7 +57,7 @@ If the *part_of_speech* is omitted, the endpoint returns all phrase types.
 
 ### Similar - Example Request
 
-```bash
+```
 GET /similar/savage
 ```
 
@@ -110,3 +112,91 @@ GET /similar/savage
 ```
 
 ## Lemma (Lemmatization)
+```
+POST /lemma
+```
+
+### Expected Request Payload
+```json
+[
+  {"word":"word1", "partOfSpeech":"noun"},
+  {"word":"word2", "partOfSpeech":"verb"},
+  {"word":"word3", "partOfSpeech":"adjective"},
+  {"word":"word4", "partOfSpeech":"adverb"},
+  {"word":"word5", "partOfSpeech":"all"}
+]
+```
+**Notice:** The count of entries to find their lemma is up to you. The above is a depiction of all available options.
+
+The part of speech here also accepts _all_ which tells the endpoint to test the word against every part of speech.
+
+### Lemma - Example Request
+
+```json
+[
+    { "partOfSpeech": "noun", "word": "cupcakes" },
+    { "partOfSpeech": "verb", "word": "jogging" },
+    { "partOfSpeech": "all", "word": "working" }
+]
+```
+
+**Notice:** For this endpoint, every entry needs to have a part of speech provided or 'all'.
+
+### Lemma - Example Response
+
+```json
+{
+    "query": [
+        {
+            "partOfSpeech": "noun",
+            "word": "cupcakes"
+        },
+        {
+            "partOfSpeech": "verb",
+            "word": "jogging"
+        },
+        {
+            "partOfSpeech": "all",
+            "word": "working"
+        }
+    ],
+    "results": [
+        {
+            "result": {
+                "lemma": "cupcake",
+                "partOfSpeech": "noun"
+            },
+            "word": "cupcakes"
+        },
+        {
+            "result": {
+                "lemma": "jog",
+                "partOfSpeech": "verb"
+            },
+            "word": "jogging"
+        },
+        {
+            "result": [
+                {
+                    "lemma": "working",
+                    "partOfSpeech": "adjective"
+                },
+                {
+                    "lemma": "work",
+                    "partOfSpeech": "verb"
+                },
+                {
+                    "lemma": "working",
+                    "partOfSpeech": "noun"
+                },
+                {
+                    "lemma": "working",
+                    "partOfSpeech": "adverb"
+                }
+            ],
+            "word": "working"
+        }
+    ],
+    "time": 0.00021886825561523438
+}
+```
