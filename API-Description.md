@@ -134,6 +134,7 @@ POST /lemma
 ]
 ```
 **Notice:** The count of entries to find their lemma is up to you. The above is a depiction of all available options.
+
 **Important:** Remember to set Content-Type to application/json.
 
 The part of speech here also accepts _all_ which tells the endpoint to test the word against every part of speech.
