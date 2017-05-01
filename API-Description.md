@@ -117,7 +117,7 @@ What is lemmatization and lemmas [describes Wiki](https://en.wikipedia.org/wiki/
 
 > Lemmatisation (or lemmatization) in linguistics, is the process of grouping together the different inflected forms of a word so they can be analysed as a single item.
 
-To put it more simply (and probably not accurately), it tries to transform word to their most basic form. As an example: _jogging_ (verb) => jog; however, _jogging_ (noun) => _jogging_
+To put it more simply (and probably not accurately), it tries to transform words to their most basic form. As an example: _jogging_ (verb) => jog; however, _jogging_ (noun) => _jogging_
 
 ```
 POST /lemma
