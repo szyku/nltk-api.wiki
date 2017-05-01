@@ -41,7 +41,7 @@ GET /definition/cat-o'-nine-tails
 ```
 
 ## Similar
-Finds words and their definitions in the WordNet database which **match the meaning** of the searched phrase.
+Finds words and their definitions in the WordNet database which **match the meaning or are related** to the searched phrase.
 ```bash
 GET /similar/{string:word}[/{string:part_of_speech}]
 ```
