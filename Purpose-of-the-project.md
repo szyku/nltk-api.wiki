@@ -1,3 +1,3 @@
 The project began as a supportive technology which was supposed to provide dictionary-like functionalities for another pet project. Because it came out to be handy and easy to use, the initial contributor decided to publish it.
 
-Everybody is encouraged to extend and contribute. There is no milestone set hence all propositions are welcome as long as it does not overcomplicate the application. It's called _simple_ for a reason.
+Everybody is encouraged to extend and contribute. There is no milestone set hence all propositions are welcome as long as they do not overcomplicate the application. It's called _simple_ for a reason.
