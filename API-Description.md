@@ -209,3 +209,160 @@ The part of speech here also accepts _all_ which tells the endpoint to test the 
     "time": 0.00021886825561523438
 }
 ```
+
+## Tagging
+
+Tags elements in sentences with part of speech using the University of Pennsylvania's Treebank P.O.S. tagger.
+
+```
+POST /tagger
+```
+
+### Expected request payload
+
+```json
+[
+    "Sentence one",
+    "Sentence two",
+    "Sentence three"
+]
+```
+
+**Important:** Remember to set Content-Type to application/json.
+
+**Remark:** If you append `symbols` in the query string, the API will return U Penn tag symbols instead of the tag descriptive token.
+
+### Example request
+
+```json
+[
+    "She hates her parents.",
+    "I'm an only child!"
+]
+```
+
+### Example response - default
+
+```json
+{
+  "input": [
+    "She hates her parents.",
+    "I'm an only child!"
+  ],
+  "results": [
+    [
+      {
+        "item": "She",
+        "partOfSpeech": "pronoun_personal"
+      },
+      {
+        "item": "hates",
+        "partOfSpeech": "verb_present_3rd_person"
+      },
+      {
+        "item": "her",
+        "partOfSpeech": "pronoun_possessive"
+      },
+      {
+        "item": "parents",
+        "partOfSpeech": "noun_comm_pl"
+      },
+      {
+        "item": ".",
+        "partOfSpeech": "terminator"
+      }
+    ],
+    [
+      {
+        "item": "I",
+        "partOfSpeech": "pronoun_personal"
+      },
+      {
+        "item": "'m",
+        "partOfSpeech": "verb_present_not_3rd_person"
+      },
+      {
+        "item": "an",
+        "partOfSpeech": "determiner"
+      },
+      {
+        "item": "only",
+        "partOfSpeech": "adj_or_numeral_ordinal"
+      },
+      {
+        "item": "child",
+        "partOfSpeech": "noun_comm_sing_or_mass"
+      },
+      {
+        "item": "!",
+        "partOfSpeech": "terminator"
+      }
+    ]
+  ],
+  "time": 0.0012907981872558594
+}
+```
+
+### Example response - return symbols
+
+` POST /tagger?symbols `
+
+```json
+{
+  "input": [
+    "She hates her parents.",
+    "I'm an only child!"
+  ],
+  "results": [
+    [
+      {
+        "item": "She",
+        "partOfSpeech": "PRP"
+      },
+      {
+        "item": "hates",
+        "partOfSpeech": "VBZ"
+      },
+      {
+        "item": "her",
+        "partOfSpeech": "PRP$"
+      },
+      {
+        "item": "parents",
+        "partOfSpeech": "NNS"
+      },
+      {
+        "item": ".",
+        "partOfSpeech": "."
+      }
+    ],
+    [
+      {
+        "item": "I",
+        "partOfSpeech": "PRP"
+      },
+      {
+        "item": "'m",
+        "partOfSpeech": "VBP"
+      },
+      {
+        "item": "an",
+        "partOfSpeech": "DT"
+      },
+      {
+        "item": "only",
+        "partOfSpeech": "JJ"
+      },
+      {
+        "item": "child",
+        "partOfSpeech": "NN"
+      },
+      {
+        "item": "!",
+        "partOfSpeech": "."
+      }
+    ]
+  ],
+  "time": 0.0031812191009521484
+}
+```
